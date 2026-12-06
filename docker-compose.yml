@@ -1,0 +1,14 @@
+# Base PostgreSQL locale pour le développement.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: vigiescripts
+      POSTGRES_USER: vigie
+      POSTGRES_PASSWORD: vigie
+    ports:
+      - "5432:5432"
+    volumes:
+      - vigie-data:/var/lib/postgresql/data
+volumes:
+  vigie-data:

@@ -1,0 +1,100 @@
+<header>
+  <h1>VigieScripts</h1>
+  <p class="tagline">Surveillance des scripts tiers de vos sites</p>
+  @if (openAlerts().length) {
+    <p class="badge alert" role="status">{{ openAlerts().length }} alerte(s) à vérifier</p>
+  }
+</header>
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+
+<main>
+  <aside>
+    <h2>Sites surveillés</h2>
+    <ul class="sites">
+      @for (s of sites(); track s.id) {
+        <li>
+          <button type="button" [class.active]="selected()?.id === s.id" (click)="select(s)">
+            <strong>{{ s.name }}</strong><br /><small>{{ s.baseUrl }}</small>
+          </button>
+        </li>
+      } @empty {
+        <li class="muted">Aucun site pour l'instant.</li>
+      }
+    </ul>
+
+    <form (ngSubmit)="addSite()" class="add">
+      <h3>Ajouter un site</h3>
+      <label>Nom <input name="name" [(ngModel)]="name" required /></label>
+      <label>Adresse <input name="baseUrl" [(ngModel)]="baseUrl" placeholder="https://monsite.fr" required /></label>
+      <label>Pages à visiter (une par ligne, facultatif)
+        <textarea name="pages" [(ngModel)]="pagesText" rows="3"></textarea>
+      </label>
+      <button type="submit">Ajouter</button>
+    </form>
+  </aside>
+
+  <section>
+    @if (selected(); as site) {
+      <div class="toolbar">
+        <h2>{{ site.name }}</h2>
+        <button type="button" (click)="scanNow()" [disabled]="busy()">
+          {{ busy() ? 'Scan en cours…' : 'Scanner maintenant' }}
+        </button>
+        <button type="button" (click)="showCsp()">Politique CSP proposée</button>
+        <button type="button" (click)="showReport()">Rapport du mois</button>
+      </div>
+
+      @if (lastScan(); as scan) {
+        <p class="muted">
+          Dernier scan : {{ scan.pageCount }} page(s), {{ scan.scriptCount }} script(s), {{ scan.errorCount }} erreur(s).
+        </p>
+      }
+
+      @if (siteAlerts().length) {
+        <h3>Alertes</h3>
+        <ul class="alerts">
+          @for (a of siteAlerts(); track a.id) {
+            <li [class.done]="a.acknowledged">
+              <span class="tag">{{ label(a.type) }}</span> {{ a.message }}
+              @if (!a.acknowledged) {
+                <button type="button" (click)="acknowledge(a)">Marquer comme vu</button>
+              }
+            </li>
+          }
+        </ul>
+      }
+
+      @if (csp()) {
+        <h3>Content-Security-Policy (à tester en mode « Report-Only » d'abord)</h3>
+        <pre>{{ csp() }}</pre>
+      }
+      @if (report()) {
+        <h3>Rapport</h3>
+        <pre>{{ report() }}</pre>
+      }
+
+      <h3>Scripts connus</h3>
+      @for (g of groups(); track g.domain) {
+        <details [open]="g.thirdParty">
+          <summary>
+            {{ g.domain }}
+            <span class="tag" [class.third]="g.thirdParty">{{ g.thirdParty ? 'tiers' : 'site' }}</span>
+            <small>{{ g.scripts.length }} script(s)</small>
+          </summary>
+          <ul>
+            @for (s of g.scripts; track s.key) {
+              <li><code>{{ s.key }}</code> <small>vu pour la première fois le {{ s.firstSeen.slice(0, 10) }}</small></li>
+            }
+          </ul>
+        </details>
+      } @empty {
+        <p class="muted">Aucun script enregistré. Lancez un premier scan : il servira de référence.</p>
+      }
+    } @else {
+      <p class="muted">Choisissez ou ajoutez un site.</p>
+    }
+  </section>
+</main>
