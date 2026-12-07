@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="Logo VigieScripts" width="96" height="96">
+</p>
+
 # VigieScripts
 
 Surveillance des scripts tiers d'un site web. VigieScripts visite chaque jour les pages d'un site, dresse la liste des scripts qu'elles chargent, et **alerte quand un nouveau service externe apparaît ou quand le contenu d'un script change**. Il propose aussi une Content-Security-Policy de départ et un rapport mensuel lisible par un non-développeur.
