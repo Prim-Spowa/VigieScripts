@@ -6,3 +6,4 @@ frontend/.angular/
 .vscode/
 *.log
 node_modules/
+.tools/
