@@ -3,7 +3,7 @@
 ## Guide utilisateur
 
 ### Ajouter un site
-1. Ouvrir l'interface (`http://localhost:4200`).
+1. Ouvrir l'interface (`http://localhost:4201`).
 2. Dans « Ajouter un site », saisir un nom, l'adresse (`https://monsite.fr`) et, si besoin, une page par ligne. Sans liste de pages, seule l'adresse du site est visitée.
 3. Cliquer sur « Ajouter ». Une adresse locale ou privée est refusée avec un message.
 

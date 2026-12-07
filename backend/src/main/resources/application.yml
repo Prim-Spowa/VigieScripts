@@ -1,8 +1,11 @@
+server:
+  port: ${PORT:8081}
+
 spring:
   application:
     name: vigiescripts
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/vigiescripts}
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/vigiescripts}
     username: ${DB_USER:vigie}
     password: ${DB_PASSWORD:vigie}
   jpa:
@@ -17,4 +20,4 @@ vigie:
     cron: ${SCAN_CRON:0 0 3 * * *}
     page-timeout-ms: 30000
   cors:
-    allowed-origin: ${CORS_ORIGIN:http://localhost:4200}
+    allowed-origin: ${CORS_ORIGIN:http://localhost:4201}

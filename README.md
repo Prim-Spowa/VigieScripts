@@ -50,10 +50,10 @@ docker compose up -d
 cd backend
 mvn -q compile exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install chromium"
 
-# 3. Serveur (http://localhost:8080)
+# 3. Serveur (http://localhost:8081)
 mvn spring-boot:run
 
-# 4. Interface (http://localhost:4200, relaie /api vers le serveur)
+# 4. Interface (http://localhost:4201, relaie /api vers le serveur)
 cd ../frontend
 npm install
 npm start
@@ -63,10 +63,10 @@ npm start
 
 | Variable | Défaut | Rôle |
 |----------|--------|------|
-| `DB_URL` | `jdbc:postgresql://localhost:5432/vigiescripts` | Base de données |
+| `DB_URL` | `jdbc:postgresql://localhost:5433/vigiescripts` | Base de données |
 | `DB_USER` / `DB_PASSWORD` | `vigie` / `vigie` | Identifiants |
 | `SCAN_CRON` | `0 0 3 * * *` | Heure du scan quotidien (cron Spring) |
-| `CORS_ORIGIN` | `http://localhost:4200` | Origine autorisée pour l'interface |
+| `CORS_ORIGIN` | `http://localhost:4201` | Origine autorisée pour l'interface |
 
 ## API
 
@@ -126,9 +126,11 @@ Le dépôt est reconnu par [RepoLaunch](https://github.com/Prim-Spowa/RepoLaunch
 Au clic sur Lancer, RepoLaunch :
 1. démarre Docker puis la base PostgreSQL (`docker compose up -d --wait`, attend que la base réponde) ;
 2. installe les dépendances (`npm ci` à la racine, qui installe aussi celles du front Angular) ;
-3. lance `npm start` : vérification de Java 21 et de Maven (`scripts/preflight.mjs`), puis l'API Spring Boot (port 8080) et le front Angular (port 4200) en parallèle ;
+3. lance `npm start` : vérification de Java 21 et de Maven (`scripts/preflight.mjs`), puis l'API Spring Boot (port 8081) et le front Angular (port 4201) en parallèle ;
 4. ouvre le navigateur sur l'adresse du front dès qu'elle apparaît dans les journaux.
 
 Prérequis sur le PC : Git, Node.js 22+, Docker Desktop, JDK 21 et Maven. Si Java ou Maven manque, le lancement s'arrête avec un message qui indique quoi installer.
 
 Les mêmes commandes à la main : `npm ci` puis `npm start` à la racine.
+
+Ports de VigieScripts : base 5433, API 8081, interface 4201 (décalés pour pouvoir tourner en même temps que FeuVert, qui garde 5432, 8080 et 4200).
