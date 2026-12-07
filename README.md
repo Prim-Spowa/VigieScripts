@@ -133,4 +133,4 @@ Prérequis sur le PC : Git, Node.js 22+, Docker Desktop et un JDK 21 (`winget in
 
 Les mêmes commandes à la main : `npm ci` puis `npm start` à la racine.
 
-Ports de VigieScripts : base 5433, API 8081, interface 4201 (décalés pour pouvoir tourner en même temps que FeuVert, qui garde 5432, 8080 et 4200).
+Ports de VigieScripts : base 5433, API 8081, interface 4201 (décalés pour pouvoir tourner en même temps que FeuVert, base 5434, API 8080, interface 4200).
